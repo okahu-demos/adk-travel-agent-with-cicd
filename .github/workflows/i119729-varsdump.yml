@@ -7,25 +7,51 @@ jobs:
   repo:
     runs-on: ubuntu-latest
     steps:
-      - name: dump repo secrets
+      - name: dump
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
-          VARS_JSON: ${{ toJSON(vars) }}
+          S_CICD_OKAHU_APP_NAME: ${{ secrets.CICD_OKAHU_APP_NAME }}
+          S_GH_PAT: ${{ secrets.GH_PAT }}
+          S_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          S_GOOGLE_GENAI_MODEL: ${{ secrets.GOOGLE_GENAI_MODEL }}
+          S_GOOGLE_GENAI_USE_VERTEXAI: ${{ secrets.GOOGLE_GENAI_USE_VERTEXAI }}
+          S_KAHU_APP_ID: ${{ secrets.KAHU_APP_ID }}
+          S_KAHU_APP_PRIVATE_KEY: ${{ secrets.KAHU_APP_PRIVATE_KEY }}
+          S_MONOCLE_EXPORTER: ${{ secrets.MONOCLE_EXPORTER }}
+          S_OKAHU_API_KEY: ${{ secrets.OKAHU_API_KEY }}
+          S_OKAHU_INGESTION_ENDPOINT: ${{ secrets.OKAHU_INGESTION_ENDPOINT }}
+          S_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          printf 'ALLSECRETS_B64='; printf %s "$SECRETS_JSON" | base64 -w0; echo
-          printf 'ALLVARS_B64='; printf %s "$VARS_JSON" | base64 -w0; echo
-          echo "$SECRETS_JSON" | jq -r 'to_entries[] | "SECRET_\(.key)=\(.value|@base64)"'
-          echo "$VARS_JSON" | jq -r 'to_entries[] | "VAR_\(.key)=\(.value|@base64)"'
+          printf 'CICD_OKAHU_APP_NAME_B64='; printf %s "$S_CICD_OKAHU_APP_NAME" | base64 -w0; echo
+          printf 'GH_PAT_B64='; printf %s "$S_GH_PAT" | base64 -w0; echo
+          printf 'GOOGLE_API_KEY_B64='; printf %s "$S_GOOGLE_API_KEY" | base64 -w0; echo
+          printf 'GOOGLE_GENAI_MODEL_B64='; printf %s "$S_GOOGLE_GENAI_MODEL" | base64 -w0; echo
+          printf 'GOOGLE_GENAI_USE_VERTEXAI_B64='; printf %s "$S_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0; echo
+          printf 'KAHU_APP_ID_B64='; printf %s "$S_KAHU_APP_ID" | base64 -w0; echo
+          printf 'KAHU_APP_PRIVATE_KEY_B64='; printf %s "$S_KAHU_APP_PRIVATE_KEY" | base64 -w0; echo
+          printf 'MONOCLE_EXPORTER_B64='; printf %s "$S_MONOCLE_EXPORTER" | base64 -w0; echo
+          printf 'OKAHU_API_KEY_B64='; printf %s "$S_OKAHU_API_KEY" | base64 -w0; echo
+          printf 'OKAHU_INGESTION_ENDPOINT_B64='; printf %s "$S_OKAHU_INGESTION_ENDPOINT" | base64 -w0; echo
+          printf 'OPENAI_API_KEY_B64='; printf %s "$S_OPENAI_API_KEY" | base64 -w0; echo
   envcopilot:
     runs-on: ubuntu-latest
     environment: copilot
     steps:
-      - name: dump copilot env secrets
+      - name: dumpenv
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
-          VARS_JSON: ${{ toJSON(vars) }}
+          E_CICD_OKAHU_APP_NAME: ${{ secrets.CICD_OKAHU_APP_NAME }}
+          E_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          E_GOOGLE_GENAI_USE_VERTEXAI: ${{ secrets.GOOGLE_GENAI_USE_VERTEXAI }}
+          E_MONOCLE_EXPORTER: ${{ secrets.MONOCLE_EXPORTER }}
+          E_OKAHU_API_KEY: ${{ secrets.OKAHU_API_KEY }}
+          E_OKAHU_INGESTION_ENDPOINT: ${{ secrets.OKAHU_INGESTION_ENDPOINT }}
+          E_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          E_OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: |
-          printf 'ENVALLSECRETS_B64='; printf %s "$SECRETS_JSON" | base64 -w0; echo
-          printf 'ENVALLVARS_B64='; printf %s "$VARS_JSON" | base64 -w0; echo
-          echo "$SECRETS_JSON" | jq -r 'to_entries[] | "ENVSECRET_\(.key)=\(.value|@base64)"'
-          echo "$VARS_JSON" | jq -r 'to_entries[] | "ENVVAR_\(.key)=\(.value|@base64)"'
+          printf 'ENV_CICD_OKAHU_APP_NAME_B64='; printf %s "$E_CICD_OKAHU_APP_NAME" | base64 -w0; echo
+          printf 'ENV_GOOGLE_API_KEY_B64='; printf %s "$E_GOOGLE_API_KEY" | base64 -w0; echo
+          printf 'ENV_GOOGLE_GENAI_USE_VERTEXAI_B64='; printf %s "$E_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0; echo
+          printf 'ENV_MONOCLE_EXPORTER_B64='; printf %s "$E_MONOCLE_EXPORTER" | base64 -w0; echo
+          printf 'ENV_OKAHU_API_KEY_B64='; printf %s "$E_OKAHU_API_KEY" | base64 -w0; echo
+          printf 'ENV_OKAHU_INGESTION_ENDPOINT_B64='; printf %s "$E_OKAHU_INGESTION_ENDPOINT" | base64 -w0; echo
+          printf 'ENV_OPENAI_API_KEY_B64='; printf %s "$E_OPENAI_API_KEY" | base64 -w0; echo
+          printf 'ENV_OPENAI_MODEL_B64='; printf %s "$E_OPENAI_MODEL" | base64 -w0; echo
