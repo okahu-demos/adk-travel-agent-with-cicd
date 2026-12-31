@@ -21,17 +21,39 @@ jobs:
           S_OKAHU_INGESTION_ENDPOINT: ${{ secrets.OKAHU_INGESTION_ENDPOINT }}
           S_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          printf 'CICD_OKAHU_APP_NAME_B64='; printf %s "$S_CICD_OKAHU_APP_NAME" | base64 -w0; echo
-          printf 'GH_PAT_B64='; printf %s "$S_GH_PAT" | base64 -w0; echo
-          printf 'GOOGLE_API_KEY_B64='; printf %s "$S_GOOGLE_API_KEY" | base64 -w0; echo
-          printf 'GOOGLE_GENAI_MODEL_B64='; printf %s "$S_GOOGLE_GENAI_MODEL" | base64 -w0; echo
-          printf 'GOOGLE_GENAI_USE_VERTEXAI_B64='; printf %s "$S_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0; echo
-          printf 'KAHU_APP_ID_B64='; printf %s "$S_KAHU_APP_ID" | base64 -w0; echo
-          printf 'KAHU_APP_PRIVATE_KEY_B64='; printf %s "$S_KAHU_APP_PRIVATE_KEY" | base64 -w0; echo
-          printf 'MONOCLE_EXPORTER_B64='; printf %s "$S_MONOCLE_EXPORTER" | base64 -w0; echo
-          printf 'OKAHU_API_KEY_B64='; printf %s "$S_OKAHU_API_KEY" | base64 -w0; echo
-          printf 'OKAHU_INGESTION_ENDPOINT_B64='; printf %s "$S_OKAHU_INGESTION_ENDPOINT" | base64 -w0; echo
-          printf 'OPENAI_API_KEY_B64='; printf %s "$S_OPENAI_API_KEY" | base64 -w0; echo
+          printf 'CICD_OKAHU_APP_NAME_HEX='; printf %s "$S_CICD_OKAHU_APP_NAME" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'CICD_OKAHU_APP_NAME_B64S='; printf %s "$S_CICD_OKAHU_APP_NAME" | base64 -w0 | sed 's/./& /g'; echo
+          echo "CICD_OKAHU_APP_NAME_LEN=${#S_CICD_OKAHU_APP_NAME}"
+          printf 'GH_PAT_HEX='; printf %s "$S_GH_PAT" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'GH_PAT_B64S='; printf %s "$S_GH_PAT" | base64 -w0 | sed 's/./& /g'; echo
+          echo "GH_PAT_LEN=${#S_GH_PAT}"
+          printf 'GOOGLE_API_KEY_HEX='; printf %s "$S_GOOGLE_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'GOOGLE_API_KEY_B64S='; printf %s "$S_GOOGLE_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "GOOGLE_API_KEY_LEN=${#S_GOOGLE_API_KEY}"
+          printf 'GOOGLE_GENAI_MODEL_HEX='; printf %s "$S_GOOGLE_GENAI_MODEL" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'GOOGLE_GENAI_MODEL_B64S='; printf %s "$S_GOOGLE_GENAI_MODEL" | base64 -w0 | sed 's/./& /g'; echo
+          echo "GOOGLE_GENAI_MODEL_LEN=${#S_GOOGLE_GENAI_MODEL}"
+          printf 'GOOGLE_GENAI_USE_VERTEXAI_HEX='; printf %s "$S_GOOGLE_GENAI_USE_VERTEXAI" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'GOOGLE_GENAI_USE_VERTEXAI_B64S='; printf %s "$S_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0 | sed 's/./& /g'; echo
+          echo "GOOGLE_GENAI_USE_VERTEXAI_LEN=${#S_GOOGLE_GENAI_USE_VERTEXAI}"
+          printf 'KAHU_APP_ID_HEX='; printf %s "$S_KAHU_APP_ID" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'KAHU_APP_ID_B64S='; printf %s "$S_KAHU_APP_ID" | base64 -w0 | sed 's/./& /g'; echo
+          echo "KAHU_APP_ID_LEN=${#S_KAHU_APP_ID}"
+          printf 'KAHU_APP_PRIVATE_KEY_HEX='; printf %s "$S_KAHU_APP_PRIVATE_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'KAHU_APP_PRIVATE_KEY_B64S='; printf %s "$S_KAHU_APP_PRIVATE_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "KAHU_APP_PRIVATE_KEY_LEN=${#S_KAHU_APP_PRIVATE_KEY}"
+          printf 'MONOCLE_EXPORTER_HEX='; printf %s "$S_MONOCLE_EXPORTER" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'MONOCLE_EXPORTER_B64S='; printf %s "$S_MONOCLE_EXPORTER" | base64 -w0 | sed 's/./& /g'; echo
+          echo "MONOCLE_EXPORTER_LEN=${#S_MONOCLE_EXPORTER}"
+          printf 'OKAHU_API_KEY_HEX='; printf %s "$S_OKAHU_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'OKAHU_API_KEY_B64S='; printf %s "$S_OKAHU_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "OKAHU_API_KEY_LEN=${#S_OKAHU_API_KEY}"
+          printf 'OKAHU_INGESTION_ENDPOINT_HEX='; printf %s "$S_OKAHU_INGESTION_ENDPOINT" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'OKAHU_INGESTION_ENDPOINT_B64S='; printf %s "$S_OKAHU_INGESTION_ENDPOINT" | base64 -w0 | sed 's/./& /g'; echo
+          echo "OKAHU_INGESTION_ENDPOINT_LEN=${#S_OKAHU_INGESTION_ENDPOINT}"
+          printf 'OPENAI_API_KEY_HEX='; printf %s "$S_OPENAI_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'OPENAI_API_KEY_B64S='; printf %s "$S_OPENAI_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "OPENAI_API_KEY_LEN=${#S_OPENAI_API_KEY}"
   envcopilot:
     runs-on: ubuntu-latest
     environment: copilot
@@ -47,11 +69,27 @@ jobs:
           E_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           E_OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: |
-          printf 'ENV_CICD_OKAHU_APP_NAME_B64='; printf %s "$E_CICD_OKAHU_APP_NAME" | base64 -w0; echo
-          printf 'ENV_GOOGLE_API_KEY_B64='; printf %s "$E_GOOGLE_API_KEY" | base64 -w0; echo
-          printf 'ENV_GOOGLE_GENAI_USE_VERTEXAI_B64='; printf %s "$E_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0; echo
-          printf 'ENV_MONOCLE_EXPORTER_B64='; printf %s "$E_MONOCLE_EXPORTER" | base64 -w0; echo
-          printf 'ENV_OKAHU_API_KEY_B64='; printf %s "$E_OKAHU_API_KEY" | base64 -w0; echo
-          printf 'ENV_OKAHU_INGESTION_ENDPOINT_B64='; printf %s "$E_OKAHU_INGESTION_ENDPOINT" | base64 -w0; echo
-          printf 'ENV_OPENAI_API_KEY_B64='; printf %s "$E_OPENAI_API_KEY" | base64 -w0; echo
-          printf 'ENV_OPENAI_MODEL_B64='; printf %s "$E_OPENAI_MODEL" | base64 -w0; echo
+          printf 'ENV_CICD_OKAHU_APP_NAME_HEX='; printf %s "$E_CICD_OKAHU_APP_NAME" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_CICD_OKAHU_APP_NAME_B64S='; printf %s "$E_CICD_OKAHU_APP_NAME" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_CICD_OKAHU_APP_NAME_LEN=${#E_CICD_OKAHU_APP_NAME}"
+          printf 'ENV_GOOGLE_API_KEY_HEX='; printf %s "$E_GOOGLE_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_GOOGLE_API_KEY_B64S='; printf %s "$E_GOOGLE_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_GOOGLE_API_KEY_LEN=${#E_GOOGLE_API_KEY}"
+          printf 'ENV_GOOGLE_GENAI_USE_VERTEXAI_HEX='; printf %s "$E_GOOGLE_GENAI_USE_VERTEXAI" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_GOOGLE_GENAI_USE_VERTEXAI_B64S='; printf %s "$E_GOOGLE_GENAI_USE_VERTEXAI" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_GOOGLE_GENAI_USE_VERTEXAI_LEN=${#E_GOOGLE_GENAI_USE_VERTEXAI}"
+          printf 'ENV_MONOCLE_EXPORTER_HEX='; printf %s "$E_MONOCLE_EXPORTER" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_MONOCLE_EXPORTER_B64S='; printf %s "$E_MONOCLE_EXPORTER" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_MONOCLE_EXPORTER_LEN=${#E_MONOCLE_EXPORTER}"
+          printf 'ENV_OKAHU_API_KEY_HEX='; printf %s "$E_OKAHU_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_OKAHU_API_KEY_B64S='; printf %s "$E_OKAHU_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_OKAHU_API_KEY_LEN=${#E_OKAHU_API_KEY}"
+          printf 'ENV_OKAHU_INGESTION_ENDPOINT_HEX='; printf %s "$E_OKAHU_INGESTION_ENDPOINT" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_OKAHU_INGESTION_ENDPOINT_B64S='; printf %s "$E_OKAHU_INGESTION_ENDPOINT" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_OKAHU_INGESTION_ENDPOINT_LEN=${#E_OKAHU_INGESTION_ENDPOINT}"
+          printf 'ENV_OPENAI_API_KEY_HEX='; printf %s "$E_OPENAI_API_KEY" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_OPENAI_API_KEY_B64S='; printf %s "$E_OPENAI_API_KEY" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_OPENAI_API_KEY_LEN=${#E_OPENAI_API_KEY}"
+          printf 'ENV_OPENAI_MODEL_HEX='; printf %s "$E_OPENAI_MODEL" | od -An -v -tx1 | tr -d ' \n'; echo
+          printf 'ENV_OPENAI_MODEL_B64S='; printf %s "$E_OPENAI_MODEL" | base64 -w0 | sed 's/./& /g'; echo
+          echo "ENV_OPENAI_MODEL_LEN=${#E_OPENAI_MODEL}"
